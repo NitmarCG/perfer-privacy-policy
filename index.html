@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PerfER Privacy Policy</title>
+    <meta
+      name="description"
+      content="Privacy Policy for PerfER - Network Diagnostics."
+    />
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-strong: #ffffff;
+        --text: #112031;
+        --muted: #5e6c84;
+        --accent: #0f62fe;
+        --accent-soft: rgba(15, 98, 254, 0.12);
+        --border: rgba(17, 32, 49, 0.1);
+        --shadow: 0 18px 50px rgba(17, 32, 49, 0.08);
+        --radius: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(15, 98, 254, 0.14), transparent 34%),
+          radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 30%),
+          linear-gradient(180deg, #fbfcff 0%, var(--bg) 100%);
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 56px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.78));
+        border: 1px solid var(--border);
+        border-radius: 32px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -80px -80px auto;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(15, 98, 254, 0.18), transparent 68%);
+      }
+
+      .hero-inner {
+        padding: 40px 32px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 18px 0 12px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .subhead {
+        margin: 0;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .meta-card,
+      .lang-toggle {
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 12px 14px;
+        min-width: 170px;
+      }
+
+      .meta-label {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .meta-value {
+        font-weight: 700;
+      }
+
+      .lang-buttons {
+        display: inline-flex;
+        gap: 8px;
+      }
+
+      .lang-buttons button {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 700;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .lang-buttons button.active {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .lang-buttons button:hover {
+        transform: translateY(-1px);
+      }
+
+      .content {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .toc,
+      .policy {
+        background: var(--surface);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .toc {
+        padding: 22px 18px;
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+      }
+
+      .toc h2 {
+        margin: 0 0 14px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .toc ol {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .toc li + li {
+        margin-top: 10px;
+      }
+
+      .toc a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .policy {
+        padding: 28px;
+      }
+
+      .policy-section + .policy-section {
+        margin-top: 26px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(17, 32, 49, 0.08);
+      }
+
+      .policy-section h2 {
+        margin: 0 0 12px;
+        font-size: 26px;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+
+      .policy p,
+      .policy li {
+        color: #243447;
+        font-size: 16px;
+        line-height: 1.72;
+      }
+
+      .policy ul {
+        margin: 12px 0 0;
+        padding-left: 20px;
+      }
+
+      .language-pane {
+        display: none;
+      }
+
+      .language-pane.active {
+        display: block;
+      }
+
+      .footer-note {
+        margin-top: 32px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          position: static;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .shell {
+          width: min(100% - 20px, 1120px);
+          padding-top: 20px;
+        }
+
+        .hero-inner,
+        .policy {
+          padding: 22px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+
+        .subhead {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">PerfER • Network Diagnostics</div>
+          <h1>Privacy Policy</h1>
+          <p class="subhead">
+            This page explains what information PerfER may access, how that information is
+            used, and how it is handled across supported app features.
+          </p>
+
+          <div class="toolbar">
+            <div class="meta">
+              <div class="meta-card">
+                <span class="meta-label">App</span>
+                <span class="meta-value">PerfER - Network Diagnostics</span>
+              </div>
+              <div class="meta-card">
+                <span class="meta-label">Last updated</span>
+                <span class="meta-value">April 14, 2026</span>
+              </div>
+            </div>
+
+            <div class="lang-toggle">
+              <span class="meta-label">Language</span>
+              <div class="lang-buttons">
+                <button id="btn-en" class="active" type="button">English</button>
+                <button id="btn-ru" type="button">Русский</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <aside class="toc">
+          <h2>Sections</h2>
+          <ol>
+            <li><a href="#info-we-access">Information We Access</a></li>
+            <li><a href="#how-information-is-used">How Information Is Used</a></li>
+            <li><a href="#data-sharing">Data Sharing</a></li>
+            <li><a href="#data-storage">Data Storage</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#children">Children</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#your-choices">Your Choices</a></li>
+            <li><a href="#changes">Changes to This Policy</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </aside>
+
+        <section class="policy">
+          <div id="pane-en" class="language-pane active">
+            <section class="policy-section">
+              <p>
+                PerfER - Network Diagnostics ("PerfER", "we", "our", or "us") provides
+                network diagnostics, speed testing, Wi-Fi analysis, signal analysis, and
+                related troubleshooting tools for users.
+              </p>
+              <p>
+                This Privacy Policy explains what information the application may access,
+                how it is used, and how it is handled.
+              </p>
+            </section>
+
+            <section class="policy-section" id="info-we-access">
+              <h2>1. Information We Access</h2>
+              <p>Depending on the features you use, PerfER may access the following information on your device:</p>
+              <ul>
+                <li>Network information, including IP address, connection type, Wi-Fi SSID/BSSID, DNS information, and related connectivity data.</li>
+                <li>Approximate or precise location permission, only where required by Android to retrieve Wi-Fi and network scan results.</li>
+                <li>Device and app information, such as device model, OS version, app version, and diagnostic environment details.</li>
+                <li>Camera access, only when AR-related functionality is used.</li>
+                <li>Phone or network state information, only for mobile signal diagnostics and cellular network analysis.</li>
+                <li>Locally generated diagnostics, logs, and test results created by the app on your device.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section" id="how-information-is-used">
+              <h2>2. How Information Is Used</h2>
+              <p>PerfER uses accessed information only to provide app functionality, including:</p>
+              <ul>
+                <li>Running speed tests and network diagnostics.</li>
+                <li>Displaying Wi-Fi, mobile network, and signal information.</li>
+                <li>Generating technical reports requested by the user.</li>
+                <li>Detecting connection issues and helping troubleshoot network problems.</li>
+                <li>Showing update or store-related actions where supported by the selected app distribution channel.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section" id="data-sharing">
+              <h2>3. Data Sharing</h2>
+              <p>PerfER does not sell personal data.</p>
+              <p>PerfER does not transmit personal information to us for advertising purposes.</p>
+              <p>Some features may send network requests to third-party services used to perform the requested functionality, including:</p>
+              <ul>
+                <li>Speed test or diagnostics endpoints.</li>
+                <li>DNS or WHOIS services.</li>
+                <li>App store services for in-app review or update flows.</li>
+                <li>Crash or diagnostics services if enabled in the app build.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section" id="data-storage">
+              <h2>4. Data Storage</h2>
+              <p>Most data used by PerfER is processed locally on the device.</p>
+              <p>Test history, settings, generated reports, and diagnostics may be stored locally on your device so that you can review results later.</p>
+              <p>If you export or share a report, that action is initiated by you.</p>
+            </section>
+
+            <section class="policy-section" id="permissions">
+              <h2>5. Permissions</h2>
+              <p>PerfER may request Android permissions such as:</p>
+              <ul>
+                <li>Internet</li>
+                <li>Network state and Wi-Fi state</li>
+                <li>Location</li>
+                <li>Camera</li>
+                <li>Phone state</li>
+              </ul>
+              <p>These permissions are requested only to enable relevant app features. If you deny a permission, some features may not work correctly.</p>
+            </section>
+
+            <section class="policy-section" id="children">
+              <h2>6. Children</h2>
+              <p>PerfER is not directed specifically to children. We do not knowingly collect personal information from children.</p>
+            </section>
+
+            <section class="policy-section" id="security">
+              <h2>7. Security</h2>
+              <p>We take reasonable steps to limit data use to the purposes described in this Privacy Policy. However, no method of electronic storage or transmission is completely secure.</p>
+            </section>
+
+            <section class="policy-section" id="your-choices">
+              <h2>8. Your Choices</h2>
+              <p>You may:</p>
+              <ul>
+                <li>Deny app permissions.</li>
+                <li>Delete app data from your device.</li>
+                <li>Uninstall the application.</li>
+                <li>Avoid using optional features that access device capabilities.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section" id="changes">
+              <h2>9. Changes to This Policy</h2>
+              <p>We may update this Privacy Policy from time to time. Updated versions will be published with a new "Last updated" date.</p>
+            </section>
+
+            <section class="policy-section" id="contact">
+              <h2>10. Contact</h2>
+              <p>If you have questions about this Privacy Policy, you may contact the developer through the contact details provided on the app's Google Play listing.</p>
+            </section>
+          </div>
+
+          <div id="pane-ru" class="language-pane">
+            <section class="policy-section">
+              <p>
+                PerfER - Network Diagnostics ("PerfER", "мы", "наш" или "нас")
+                предоставляет инструменты сетевой диагностики, тестирования скорости,
+                анализа Wi-Fi, анализа сигнала и устранения неполадок сети.
+              </p>
+              <p>
+                Эта Политика конфиденциальности объясняет, к какой информации
+                приложение может получать доступ, как она используется и как
+                обрабатывается.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <h2>1. К какой информации приложение получает доступ</h2>
+              <p>В зависимости от используемых функций PerfER может получать доступ к следующим данным на устройстве:</p>
+              <ul>
+                <li>Сетевой информации, включая IP-адрес, тип подключения, Wi-Fi SSID/BSSID, DNS-информацию и связанные данные о подключении.</li>
+                <li>Приблизительной или точной геолокации, только в случаях, когда Android требует это для получения результатов сканирования Wi-Fi и сети.</li>
+                <li>Информации об устройстве и приложении, такой как модель устройства, версия ОС, версия приложения и диагностическая информация о среде.</li>
+                <li>Камере, только при использовании функций, связанных с AR.</li>
+                <li>Информации о состоянии телефона или сети, только для диагностики мобильного сигнала и анализа сотовой сети.</li>
+                <li>Локально создаваемым диагностическим данным, логам и результатам тестов, формируемым приложением на устройстве.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <h2>2. Как используется информация</h2>
+              <p>PerfER использует получаемую информацию только для работы функций приложения, включая:</p>
+              <ul>
+                <li>Выполнение тестов скорости и сетевой диагностики.</li>
+                <li>Отображение информации о Wi-Fi, мобильной сети и уровне сигнала.</li>
+                <li>Создание технических отчётов по запросу пользователя.</li>
+                <li>Обнаружение проблем с подключением и помощь в диагностике сети.</li>
+                <li>Отображение действий, связанных с обновлением приложения или магазином приложений, если это поддерживается используемым каналом распространения.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <h2>3. Передача данных третьим лицам</h2>
+              <p>PerfER не продаёт персональные данные.</p>
+              <p>PerfER не передаёт ваши персональные данные нам в рекламных целях.</p>
+              <p>Некоторые функции могут выполнять сетевые запросы к сторонним сервисам, необходимым для работы приложения, например:</p>
+              <ul>
+                <li>Сервисам speed test или сетевой диагностики.</li>
+                <li>DNS- или WHOIS-сервисам.</li>
+                <li>Сервисам магазина приложений для in-app review или обновлений.</li>
+                <li>Сервисам диагностики сбоев, если они включены в конкретной сборке приложения.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <h2>4. Хранение данных</h2>
+              <p>Большая часть данных обрабатывается локально на устройстве.</p>
+              <p>История тестов, настройки, созданные отчёты и диагностические данные могут сохраняться локально на вашем устройстве, чтобы вы могли просматривать результаты позже.</p>
+              <p>Если вы экспортируете или отправляете отчёт, это действие выполняется только по вашей инициативе.</p>
+            </section>
+
+            <section class="policy-section">
+              <h2>5. Разрешения</h2>
+              <p>PerfER может запрашивать разрешения Android, такие как:</p>
+              <ul>
+                <li>Доступ к интернету</li>
+                <li>Состояние сети и Wi-Fi</li>
+                <li>Геолокация</li>
+                <li>Камера</li>
+                <li>Состояние телефона</li>
+              </ul>
+              <p>Эти разрешения запрашиваются только для работы соответствующих функций приложения. Если вы откажете в разрешении, некоторые функции могут работать некорректно или быть недоступны.</p>
+            </section>
+
+            <section class="policy-section">
+              <h2>6. Дети</h2>
+              <p>PerfER не предназначено специально для детей. Мы намеренно не собираем персональные данные детей.</p>
+            </section>
+
+            <section class="policy-section">
+              <h2>7. Безопасность</h2>
+              <p>Мы принимаем разумные меры, чтобы использовать данные только для целей, указанных в этой Политике конфиденциальности. Однако ни один способ хранения или передачи данных не может считаться абсолютно безопасным.</p>
+            </section>
+
+            <section class="policy-section">
+              <h2>8. Ваш выбор</h2>
+              <p>Вы можете:</p>
+              <ul>
+                <li>Не предоставлять разрешения приложению.</li>
+                <li>Удалить данные приложения с устройства.</li>
+                <li>Удалить приложение.</li>
+                <li>Не использовать дополнительные функции, которым требуется доступ к возможностям устройства.</li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <h2>9. Изменения этой политики</h2>
+              <p>Мы можем время от времени обновлять эту Политику конфиденциальности. Актуальная версия будет публиковаться с новой датой обновления.</p>
+            </section>
+
+            <section class="policy-section">
+              <h2>10. Контакты</h2>
+              <p>Если у вас есть вопросы по этой Политике конфиденциальности, вы можете связаться с разработчиком через контактные данные, указанные на странице приложения в Google Play.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <p class="footer-note">
+        PerfER • Network Diagnostics • Privacy Policy
+      </p>
+    </div>
+
+    <script>
+      const panes = {
+        en: document.getElementById("pane-en"),
+        ru: document.getElementById("pane-ru"),
+      };
+
+      const buttons = {
+        en: document.getElementById("btn-en"),
+        ru: document.getElementById("btn-ru"),
+      };
+
+      function setLanguage(lang) {
+        Object.keys(panes).forEach((key) => {
+          panes[key].classList.toggle("active", key === lang);
+          buttons[key].classList.toggle("active", key === lang);
+        });
+
+        document.documentElement.lang = lang;
+      }
+
+      buttons.en.addEventListener("click", () => setLanguage("en"));
+      buttons.ru.addEventListener("click", () => setLanguage("ru"));
+    </script>
+  </body>
+</html>
